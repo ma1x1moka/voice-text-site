@@ -6,7 +6,8 @@
   <title>Возможности — Голосовые в текст</title>
   <meta name="description" content="Что умеет приложение «Голосовые в текст»: офлайн-расшифровка, кеш, группы, закрепление, заметки к голосовому, группе и папке, ссылки на цитаты, тёмная тема.">
   <meta name="theme-color" content="#2f6fd6">
-  <link rel="icon" href="assets/img/icon.png" type="image/png">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
@@ -20,7 +21,7 @@
   <header class="site-header">
     <div class="container">
       <a class="logo" href="index.html" aria-label="Голосовые в текст — на главную">
-        <img src="assets/img/icon.png" alt="" width="36" height="36">
+        <picture><source type="image/webp" srcset="assets/img/logo-72.webp"><img src="assets/img/logo-72.png" alt="" width="36" height="36"></picture>
         <span>Голосовые в текст</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
@@ -129,8 +130,12 @@
             </div>
             <figure class="shot">
               <div class="shot__frame">
-                <img src="assets/img/screens/main-light.jpg" width="1600" height="1000" loading="lazy"
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screens/main-light-800.avif 800w, assets/img/screens/main-light-1600.avif 1600w" sizes="(min-width: 900px) 460px, 92vw">
+                  <source type="image/webp" srcset="assets/img/screens/main-light-800.webp 800w, assets/img/screens/main-light-1600.webp 1600w" sizes="(min-width: 900px) 460px, 92vw">
+                  <img src="assets/img/screens/main-light-1600.jpg" srcset="assets/img/screens/main-light-800.jpg 800w, assets/img/screens/main-light-1600.jpg 1600w" sizes="(min-width: 900px) 460px, 92vw" width="1600" height="1000" decoding="async" loading="lazy"
                      alt="Список голосовых: закреплённая синяя группа «Преподаватель» с двумя файлами, отдельный закреплённый файл и фиолетовая группа «Идеи по сайту». У каждого файла метка «готово», кнопки закрепления и выбора группы.">
+                </picture>
               </div>
               <figcaption>Цвет группы виден по полосе слева</figcaption>
             </figure>
@@ -156,8 +161,12 @@
           <figure class="shot">
             <div class="shot__frame">
               <div class="shot__bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <img src="assets/img/screens/notes-general.jpg" width="1600" height="1000" loading="lazy"
+              <picture>
+                  <source type="image/avif" srcset="assets/img/screens/notes-general-800.avif 800w, assets/img/screens/notes-general-1600.avif 1600w" sizes="(min-width: 1000px) 880px, 92vw">
+                  <source type="image/webp" srcset="assets/img/screens/notes-general-800.webp 800w, assets/img/screens/notes-general-1600.webp 1600w" sizes="(min-width: 1000px) 880px, 92vw">
+                  <img src="assets/img/screens/notes-general-1600.jpg" srcset="assets/img/screens/notes-general-800.jpg 800w, assets/img/screens/notes-general-1600.jpg 1600w" sizes="(min-width: 1000px) 880px, 92vw" width="1600" height="1000" decoding="async" loading="lazy"
                    alt="Окно «Общие заметки»: слева список областей — вся папка и группы «Преподаватель», «Идеи по сайту», «Презентация»; справа редактор заметки «Общее».">
+                </picture>
             </div>
             <figcaption>Общие заметки: слева — области, справа — редактор</figcaption>
           </figure>
@@ -176,8 +185,12 @@
             </div>
             <figure class="shot">
               <div class="shot__frame">
-                <img src="assets/img/screens/notes-file.jpg" width="1600" height="1000" loading="lazy"
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screens/notes-file-800.avif 800w, assets/img/screens/notes-file-1600.avif 1600w" sizes="(min-width: 900px) 460px, 92vw">
+                  <source type="image/webp" srcset="assets/img/screens/notes-file-800.webp 800w, assets/img/screens/notes-file-1600.webp 1600w" sizes="(min-width: 900px) 460px, 92vw">
+                  <img src="assets/img/screens/notes-file-1600.jpg" srcset="assets/img/screens/notes-file-800.jpg 800w, assets/img/screens/notes-file-1600.jpg 1600w" sizes="(min-width: 900px) 460px, 92vw" width="1600" height="1000" decoding="async" loading="lazy"
                      alt="Вкладка «Заметки к голосовому»: заметка «Сроки» с текстом «Дедлайн — до 27 декабря», где слова «до 27 декабря» — подчёркнутая ссылка на цитату из расшифровки.">
+                </picture>
               </div>
               <figcaption>«до 27 декабря» — ссылка на фразу из голосового</figcaption>
             </figure>
@@ -190,13 +203,21 @@
           <div class="theme-pair">
             <figure class="shot">
               <div class="shot__frame">
-                <img src="assets/img/screens/main-light.jpg" width="1600" height="1000" loading="lazy" alt="Главное окно приложения в светлой теме.">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screens/main-light-800.avif 800w, assets/img/screens/main-light-1600.avif 1600w" sizes="(min-width: 900px) 430px, 92vw">
+                  <source type="image/webp" srcset="assets/img/screens/main-light-800.webp 800w, assets/img/screens/main-light-1600.webp 1600w" sizes="(min-width: 900px) 430px, 92vw">
+                  <img src="assets/img/screens/main-light-1600.jpg" srcset="assets/img/screens/main-light-800.jpg 800w, assets/img/screens/main-light-1600.jpg 1600w" sizes="(min-width: 900px) 430px, 92vw" width="1600" height="1000" decoding="async" loading="lazy" alt="Главное окно приложения в светлой теме.">
+                </picture>
               </div>
               <figcaption>Светлая тема</figcaption>
             </figure>
             <figure class="shot">
               <div class="shot__frame">
-                <img src="assets/img/screens/main-dark.jpg" width="1600" height="1000" loading="lazy" alt="То же окно приложения в тёмной теме.">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screens/main-dark-800.avif 800w, assets/img/screens/main-dark-1600.avif 1600w" sizes="(min-width: 900px) 430px, 92vw">
+                  <source type="image/webp" srcset="assets/img/screens/main-dark-800.webp 800w, assets/img/screens/main-dark-1600.webp 1600w" sizes="(min-width: 900px) 430px, 92vw">
+                  <img src="assets/img/screens/main-dark-1600.jpg" srcset="assets/img/screens/main-dark-800.jpg 800w, assets/img/screens/main-dark-1600.jpg 1600w" sizes="(min-width: 900px) 430px, 92vw" width="1600" height="1000" decoding="async" loading="lazy" alt="То же окно приложения в тёмной теме.">
+                </picture>
               </div>
               <figcaption>Тёмная тема</figcaption>
             </figure>

@@ -129,6 +129,11 @@
   from { clip-path: inset(0 100% 0 0); }
   to   { clip-path: inset(0 0 0 0); }
 }
+/* остаток фразы проявляется, когда начало допечатано (600 мс задержка + 2,4 с печати);
+   без этого между напечатанной частью и остатком был пустой разрыв */
+.typing-rest { animation: rest-in 400ms ease 3s both; }
+@keyframes rest-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .typing-rest { animation: none; } }
 .demo__text p::after {           /* мигающий курсор в конце текста */
   content: "";
   display: inline-block;
@@ -137,9 +142,11 @@
   margin-left: 2px;
   vertical-align: text-bottom;
   background: var(--c-accent);
-  animation: caret 0.8s step-end infinite;
+  /* курсор показывается вместе с остатком фразы, иначе во время печати он мигает в пустоте */
+  animation: caret-show 0s 3s both, caret 0.8s step-end 3s infinite;
 }
 @keyframes caret { 50% { opacity: 0; } }
+@keyframes caret-show { from { visibility: hidden; } to { visibility: visible; } }
 .demo__tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
 .tag {
   display: inline-flex;
@@ -190,6 +197,8 @@
   gap: var(--sp-5);
 }
 @media (min-width: 900px) { .theme-pair { grid-template-columns: 1fr 1fr; } }
+/* два скриншота рядом — одинаковые рамки 16:10; лишнее обрезается снизу, верх окна всегда виден */
+.theme-pair .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 
 /* ---------- Призыв к действию ---------- */
 .cta {
