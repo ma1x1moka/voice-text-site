@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Установка — Голосовые в текст</title>
+  <meta name="description" content="Как установить «Голосовые в текст» на Mac за 4 шага: скачать, запустить install.sh, подождать, открыть ярлык. Обновление, удаление и решение проблем.">
+  <meta name="theme-color" content="#2f6fd6">
+  <link rel="icon" href="assets/img/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Голосовые в текст — на главную">
+        <img src="assets/img/icon.png" alt="" width="36" height="36">
+        <span>Голосовые в текст</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="nav-toggle__bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="features.html">Возможности</a></li>
+          <li><a href="install.html" aria-current="page">Установка</a></li>
+          <li><a href="guide.html">Инструкция</a></li>
+          <li><a href="about.html">О проекте</a></li>
+          <li><a class="nav-cta" href="install.html">Скачать</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <ol>
+            <li><a href="index.html">Главная</a></li>
+            <li aria-current="page">Установка</li>
+          </ol>
+        </nav>
+        <h1>Установка на Mac</h1>
+        <p>Четыре шага и 3–10 минут ожидания. Ничего ставить заранее не нужно: установщик сам скачает Python и модель распознавания.</p>
+      </div>
+    </div>
+
+    <div class="container doc-layout">
+      <aside>
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">На этой странице</h2>
+          <ol>
+            <li><a href="#requirements">Что нужно</a></li>
+            <li><a href="#steps">Установка за 4 шага</a></li>
+            <li><a href="#update">Обновление</a></li>
+            <li><a href="#uninstall">Удаление</a></li>
+            <li><a href="#settings">Настройки</a></li>
+            <li><a href="#troubleshooting">Если что-то не так</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="doc-content">
+        <section id="requirements" aria-labelledby="req-h">
+          <h2 id="req-h">Что нужно</h2>
+          <ul class="checklist">
+            <li>Mac с <strong>macOS 12</strong> или новее — Apple Silicon (M1–M4) или Intel;</li>
+            <li>около <strong>2&nbsp;ГБ</strong> свободного места (окружение Python и модель);</li>
+            <li>интернет — только на время установки.</li>
+          </ul>
+          <div class="callout callout--warn">
+            <span class="callout__icon" aria-hidden="true">⚠️</span>
+            <p>Windows и Linux пока не поддерживаются: установщик собирает именно приложение для macOS. Разработчики могут запустить сервер вручную — см. <a href="about.html#run-dev">«О проекте»</a>.</p>
+          </div>
+        </section>
+
+        <section id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">Установка за 4 шага</h2>
+          <ol class="steps">
+            <li>
+              <h3>Скачайте программу</h3>
+              <p>Откройте <a href="https://github.com/ma1x1moka/tg-voice-transcriber" rel="noopener">страницу проекта на GitHub</a>, нажмите зелёную кнопку <strong>Code → Download ZIP</strong> и распакуйте архив двойным кликом. Обычно он попадает в «Загрузки».</p>
+            </li>
+            <li>
+              <h3>Запустите установщик</h3>
+              <p>Откройте <strong>Терминал</strong> (<kbd>⌘</kbd>&nbsp;+&nbsp;<kbd>Пробел</kbd> → «Терминал»), напечатайте <code>bash</code> и пробел, <strong>перетащите файл <code>install.sh</code></strong> из распакованной папки в окно и нажмите <kbd>Enter</kbd>. Получится примерно так:</p>
+              <pre><code>bash ~/Downloads/tg-voice-transcriber-main/install.sh</code></pre>
+            </li>
+            <li>
+              <h3>Подождите 3–10 минут</h3>
+              <p>Установщик сам:</p>
+              <ul>
+                <li>соберёт приложение «Голосовые в текст» в <code>~/Applications</code>;</li>
+                <li>поставит Python-окружение (если Python 3.10+ нет — скачает его);</li>
+                <li>один раз скачает модель распознавания, около 500&nbsp;МБ;</li>
+                <li>положит ярлык <strong>«Голосовые в текст»</strong> на рабочий стол.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Готово</h3>
+              <p>Дважды кликните ярлык на рабочем столе — программа откроется в браузере. Распакованную папку из «Загрузок» теперь можно удалить. Что делать дальше — в <a href="guide.html">инструкции</a>.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="update" aria-labelledby="update-h">
+          <h2 id="update-h">Обновление</h2>
+          <p>Скачайте свежий ZIP и снова запустите <code>install.sh</code>, как в шаге 2. Группы, заметки и расшифровки не пропадут: они хранятся <a href="guide.html#data">в папке с голосовыми</a>, а не в приложении.</p>
+        </section>
+
+        <section id="uninstall" aria-labelledby="uninstall-h">
+          <h2 id="uninstall-h">Удаление</h2>
+          <pre><code># приложение, ярлык и окружение
+bash ~/Downloads/tg-voice-transcriber-main/uninstall.sh
+
+# то же + модель распознавания (~500 МБ)
+bash ~/Downloads/tg-voice-transcriber-main/uninstall.sh --model</code></pre>
+          <p>Папки с голосовыми и всё, что вы в них сохранили, удаление не трогает.</p>
+        </section>
+
+        <section id="settings" aria-labelledby="settings-h">
+          <h2 id="settings-h">Настройки</h2>
+          <p>Настройки задаются переменными окружения перед командой установки, например: <code>WHISPER_MODEL=medium bash …/install.sh</code>.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Переменные окружения</caption>
+              <thead>
+                <tr><th scope="col">Переменная</th><th scope="col">По умолчанию</th><th scope="col">Значения</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>WHISPER_MODEL</code></td><td><code>small</code></td><td><code>tiny</code>, <code>base</code>, <code>small</code>, <code>medium</code>, <code>large-v3</code></td></tr>
+                <tr><td><code>WHISPER_DEVICE</code></td><td><code>cpu</code></td><td><code>cpu</code>, <code>cuda</code></td></tr>
+                <tr><td><code>WHISPER_COMPUTE</code></td><td><code>int8</code></td><td><code>int8</code>, <code>float16</code>, <code>float32</code></td></tr>
+                <tr><td><code>MAX_UPLOAD_MB</code></td><td><code>50</code></td><td>лимит размера перетаскиваемого файла</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="troubleshooting" aria-labelledby="trouble-h">
+          <h2 id="trouble-h">Если что-то пошло не так</h2>
+          <div class="faq">
+            <details>
+              <summary>Программа не открывается или показывает ошибку</summary>
+              <p>Подробности пишутся в лог: <code>~/Library/Logs/tg-voice-transcriber.log</code>. Откройте его в «Консоли» или любом текстовом редакторе.</p>
+            </details>
+            <details>
+              <summary>Не появилось окно выбора папки</summary>
+              <p>Оно могло открыться позади браузера — проверьте Dock. Или вставьте путь к папке в поле на стартовом экране.</p>
+            </details>
+            <details>
+              <summary>Как остановить программу?</summary>
+              <p>Она работает в фоне до перезагрузки Mac и почти не тратит ресурсы. Выключить вручную: <code>pkill -f tg-voice-transcriber/venv/bin/uvicorn</code>.</p>
+            </details>
+            <details>
+              <summary>macOS пишет «приложение от неизвестного разработчика»</summary>
+              <p>Такое бывает, если скачать готовый <code>.app</code> из интернета. Установщик собирает приложение прямо на вашем Mac, поэтому при установке через <code>install.sh</code> предупреждения нет.</p>
+            </details>
+            <details>
+              <summary>Страница GitHub не открывается</summary>
+              <p>Если репозиторий приватный, попросите автора добавить вас в <em>Collaborators</em>.</p>
+            </details>
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Соседние страницы">
+          <a href="features.html"><small>← Назад</small><strong>Возможности</strong></a>
+          <a class="pager__next" href="guide.html"><small>Далее →</small><strong>Инструкция</strong></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <h2>Голосовые в текст</h2>
+          <p>Локальная расшифровка голосовых из Telegram для Mac. Открытый исходный код.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <h2>Разделы</h2>
+          <ul>
+            <li><a href="features.html">Возможности</a></li>
+            <li><a href="install.html">Установка</a></li>
+            <li><a href="guide.html">Инструкция</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Помощь">
+          <h2>Помощь</h2>
+          <ul>
+            <li><a href="install.html#troubleshooting">Если не запускается</a></li>
+            <li><a href="guide.html#faq">Частые вопросы</a></li>
+            <li><a href="guide.html#data">Где хранятся данные</a></li>
+            <li><a href="install.html#uninstall">Удаление</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Исходный код</h2>
+          <ul>
+            <li><a href="https://github.com/ma1x1moka/tg-voice-transcriber" rel="noopener">GitHub</a></li>
+            <li><a href="about.html#tech">Технологии</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Максим Киреев · итоговый веб-проект</p>
+        <p><a href="#main">Наверх ↑</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

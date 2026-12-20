@@ -1,0 +1,246 @@
+/* =========================================================
+   layout.css — каркас: контейнер, шапка, навигация, подвал,
+   секции, двухколоночная раскладка с оглавлением.
+   Подход mobile-first: базовые стили для узкого экрана,
+   медиазапросы min-width добавляют колонки.
+   ========================================================= */
+
+.container {
+  width: min(100% - 2 * var(--sp-5), var(--container));
+  margin-inline: auto;
+}
+
+/* ---------- Шапка ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--c-border);
+  background: color-mix(in srgb, var(--c-surface) 85%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-height: var(--header-h);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--c-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.logo img { width: 36px; height: 36px; }
+.logo:hover { color: var(--c-text); }
+
+/* Кнопка меню — видна только на мобильных */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;               /* минимальная зона касания 44×44 */
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  color: var(--c-text);
+  cursor: pointer;
+}
+.nav-toggle__bar,
+.nav-toggle__bar::before,
+.nav-toggle__bar::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--t), opacity var(--t-fast);
+}
+.nav-toggle__bar { position: relative; }
+.nav-toggle__bar::before,
+.nav-toggle__bar::after { content: ""; position: absolute; left: 0; }
+.nav-toggle__bar::before { top: -6px; }
+.nav-toggle__bar::after { top: 6px; }
+/* превращаем «гамбургер» в крестик */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar::before { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Мобильное меню: выпадающая панель под шапкой */
+.site-nav {
+  position: absolute;
+  inset: 100% 0 auto;
+  padding: var(--sp-3) var(--sp-5) var(--sp-5);
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-md);
+  /* скрыто, пока меню не открыто */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity var(--t), transform var(--t), visibility 0s linear 250ms;
+}
+.site-nav.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--t), transform var(--t);
+}
+/* Без JavaScript кнопка не работает — тогда меню просто всегда видно */
+.no-js .nav-toggle { display: none; }
+.no-js .site-nav { position: static; visibility: visible; opacity: 1; transform: none; box-shadow: none; border: 0; padding: 0; }
+
+.site-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav li + li { margin-top: 0; }
+.site-nav a {
+  display: block;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  color: var(--c-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.site-nav a:hover { background: var(--c-surface-2); color: var(--c-text); }
+/* текущая страница: и цветом, и aria-current для скринридеров */
+.site-nav a[aria-current="page"] {
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  font-weight: 650;
+}
+.site-nav .nav-cta {
+  margin-top: var(--sp-2);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  text-align: center;
+}
+.site-nav .nav-cta:hover { background: var(--c-accent-hover); color: var(--c-on-accent); }
+
+@media (min-width: 900px) {
+  .nav-toggle { display: none; }
+  .site-nav,
+  .site-nav.is-open {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .site-nav ul { flex-direction: row; align-items: center; }
+  .site-nav a { padding: var(--sp-2) var(--sp-3); }
+  .site-nav .nav-cta { margin: 0 0 0 var(--sp-2); padding-inline: var(--sp-4); }
+}
+
+/* ---------- Секции ---------- */
+.section { padding-block: var(--sp-7); }
+.section--alt { background: var(--c-surface); border-block: 1px solid var(--c-border); }
+.section__head { max-width: 680px; margin-bottom: var(--sp-6); }
+.section__head--center { margin-inline: auto; text-align: center; }
+.section__head p { color: var(--c-muted); font-size: var(--fs-md); }
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: var(--sp-3);
+  color: var(--c-accent);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+  .section { padding-block: var(--sp-8); }
+}
+
+/* ---------- Шапка внутренних страниц ---------- */
+.page-hero {
+  padding-block: var(--sp-6) var(--sp-6);
+  border-bottom: 1px solid var(--c-border);
+  background:
+    radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--c-violet) 14%, transparent), transparent 70%),
+    radial-gradient(50% 100% at 0% 0%, color-mix(in srgb, var(--c-accent) 12%, transparent), transparent 70%),
+    var(--c-surface);
+}
+.page-hero h1 { margin-bottom: var(--sp-3); }
+.page-hero p { max-width: 640px; margin: 0; color: var(--c-muted); font-size: var(--fs-md); }
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-4);
+  padding: 0;
+  list-style: none;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+.breadcrumbs li + li { margin-top: 0; }
+.breadcrumbs li + li::before { content: "/"; margin-right: var(--sp-2); opacity: 0.6; }
+.breadcrumbs a { color: inherit; }
+
+/* ---------- Документ с оглавлением (Возможности, Инструкция) ---------- */
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* колонка не растягивается длинным кодом */
+  gap: var(--sp-6);
+  padding-block: var(--sp-6) var(--sp-7);
+}
+.doc-content { min-width: 0; }                 /* не даём pre растянуть колонку */
+.doc-content > section + section { margin-top: var(--sp-7); }
+.doc-content h2 { padding-top: var(--sp-2); }
+
+@media (min-width: 1000px) {
+  .doc-layout { grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-7); }
+}
+
+/* ---------- Подвал ---------- */
+.site-footer {
+  margin-top: auto;
+  padding-block: var(--sp-7) var(--sp-5);
+  border-top: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+.footer-grid {
+  display: grid;
+  gap: var(--sp-6);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.footer-grid h2 {
+  margin-bottom: var(--sp-3);
+  color: var(--c-text);
+  font-size: var(--fs-base);
+}
+.footer-grid ul { margin: 0; padding: 0; list-style: none; }
+.footer-grid a { color: var(--c-muted); text-decoration: none; }
+.footer-grid a:hover { color: var(--c-accent); text-decoration: underline; }
+.footer-about p { max-width: 300px; }
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--c-border);
+}
+.footer-bottom p { margin: 0; }

@@ -1,0 +1,81 @@
+/* =========================================================
+   tokens.css — дизайн-токены: цвета, шрифты, отступы, радиусы.
+   Палитра взята из иконки и интерфейса приложения
+   (синий #2f6fd6 → фиолетовый #8b5cf6), чтобы сайт и программа
+   выглядели как один продукт.
+   ========================================================= */
+
+:root {
+  /* Цвета: светлая тема */
+  --c-bg: #f4f5f7;
+  --c-surface: #ffffff;
+  --c-surface-2: #eef0f4;
+  --c-border: #e3e5ea;
+  --c-text: #1d2129;
+  --c-muted: #5b6270;          /* контраст к --c-bg ≈ 5.9:1 (AA) */
+  --c-accent: #2f6fd6;         /* контраст белого текста на нём ≈ 4.9:1 */
+  --c-accent-hover: #2459b3;
+  --c-on-accent: #ffffff;
+  --c-accent-soft: #eaf1fd;
+  --c-violet: #8b5cf6;
+  --c-ok: #2e9d5b;
+  --c-danger: #d64545;
+  --c-code-bg: #1d2129;
+  --c-code-text: #e8eaed;
+
+  --gradient-brand: linear-gradient(135deg, #2f6fd6 0%, #6a5cf0 55%, #8b5cf6 100%);
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 8%);
+  --shadow-md: 0 8px 24px rgb(16 24 40 / 10%);
+  --shadow-lg: 0 24px 48px rgb(16 24 40 / 16%);
+
+  /* Типографика: системный шрифт, как в приложении (ничего не загружается) */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Модульная шкала размеров (≈1.25), fluid через clamp() */
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+
+  /* Шкала отступов: кратна 4px */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+
+  --container: 1160px;
+  --header-h: 64px;
+  --t-fast: 150ms ease;
+  --t: 250ms cubic-bezier(.2, .7, .3, 1);
+}
+
+/* Тёмная тема — по настройке системы, как и в самом приложении */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #121417;
+    --c-surface: #1b1e23;
+    --c-surface-2: #23272e;
+    --c-border: #2c3038;
+    --c-text: #e8eaed;
+    --c-muted: #a3aab5;
+    --c-accent: #5b93ef;
+    --c-accent-hover: #7aa8f3;
+    --c-on-accent: #0b1220;      /* на светло-синем тёмный текст читается лучше белого */
+    --c-accent-soft: #1f2a3d;
+    --c-code-bg: #0c0e11;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 40%);
+    --shadow-lg: 0 24px 48px rgb(0 0 0 / 50%);
+  }
+}

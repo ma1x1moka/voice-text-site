@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О проекте — Голосовые в текст</title>
+  <meta name="description" content="Как устроено приложение «Голосовые в текст» и этот сайт: архитектура, технологии, история версий, решения по дизайну и планы развития.">
+  <meta name="theme-color" content="#2f6fd6">
+  <link rel="icon" href="assets/img/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Голосовые в текст — на главную">
+        <img src="assets/img/icon.png" alt="" width="36" height="36">
+        <span>Голосовые в текст</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="nav-toggle__bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="features.html">Возможности</a></li>
+          <li><a href="install.html">Установка</a></li>
+          <li><a href="guide.html">Инструкция</a></li>
+          <li><a href="about.html" aria-current="page">О проекте</a></li>
+          <li><a class="nav-cta" href="install.html">Скачать</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <ol>
+            <li><a href="index.html">Главная</a></li>
+            <li aria-current="page">О проекте</li>
+          </ol>
+        </nav>
+        <h1>О проекте</h1>
+        <p>Зачем появилось приложение, как оно устроено внутри и как сделан этот сайт.</p>
+      </div>
+    </div>
+
+    <div class="container doc-layout">
+      <aside>
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">На этой странице</h2>
+          <ol>
+            <li><a href="#story">Зачем это сделано</a></li>
+            <li><a href="#architecture">Как устроено</a></li>
+            <li><a href="#tech">Технологии</a></li>
+            <li><a href="#history">История версий</a></li>
+            <li><a href="#site">Как сделан сайт</a></li>
+            <li><a href="#roadmap">Планы</a></li>
+            <li><a href="#credits">Автор и ресурсы</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="doc-content">
+        <section id="story" aria-labelledby="story-h">
+          <h2 id="story-h">Зачем это сделано</h2>
+          <p>В учебных и рабочих чатах всё больше голосовых: преподаватель объясняет задание, команда обсуждает проект, друзья присылают длинные истории. Слушать их неудобно, а найти через неделю фразу «до какого числа сдавать» — почти невозможно.</p>
+          <p>Готовые решения либо платные (расшифровка в Telegram Premium), либо загружают голос на чужие серверы. Поэтому я сделал своё приложение: бесплатное, работающее без интернета и умеющее не только расшифровывать, но и раскладывать голосовые по полочкам.</p>
+        </section>
+
+        <section id="architecture" aria-labelledby="arch-h">
+          <h2 id="arch-h">Как устроено приложение</h2>
+          <p>Это локальный веб-сервер на Python и интерфейс, который открывается в браузере. Все части работают на одном компьютере.</p>
+          <ol class="flow" aria-label="Путь голосового сообщения">
+            <li class="flow__node"><strong>Папка с аудио</strong><span>.ogg из Telegram</span></li>
+            <li class="flow__arrow" aria-hidden="true">→</li>
+            <li class="flow__node"><strong>ffmpeg</strong><span>декодирует в 16 кГц</span></li>
+            <li class="flow__arrow" aria-hidden="true">→</li>
+            <li class="flow__node"><strong>Whisper</strong><span>распознаёт речь</span></li>
+            <li class="flow__arrow" aria-hidden="true">→</li>
+            <li class="flow__node"><strong>state.json</strong><span>текст, группы, заметки</span></li>
+          </ol>
+          <ul>
+            <li><strong>Сервер</strong> (<code>server.py</code>, FastAPI) читает папку, запускает распознавание и хранит состояние. Распознавание идёт по одному файлу за раз — модель занимает процессор целиком.</li>
+            <li><strong>Интерфейс</strong> (<code>index.html</code>) — одна страница на HTML, CSS и JavaScript без фреймворков. Общается с сервером через REST API.</li>
+            <li><strong>Ярлык на рабочем столе</strong> — небольшое приложение macOS, которое поднимает сервер в фоне и открывает браузер.</li>
+          </ul>
+
+          <h3 id="run-dev">Запуск для разработчиков</h3>
+          <p>На любой системе с Python 3.10+:</p>
+          <pre><code>python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn server:app --port 8000
+# затем откройте http://localhost:8000</code></pre>
+        </section>
+
+        <section id="tech" aria-labelledby="tech-h">
+          <h2 id="tech-h">Технологии</h2>
+          <h3>Приложение</h3>
+          <ul class="chips" aria-label="Технологии приложения">
+            <li>Python 3</li><li>FastAPI</li><li>faster-whisper</li><li>ffmpeg</li>
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bash</li><li>AppleScript</li>
+          </ul>
+          <h3>Этот сайт</h3>
+          <ul class="chips" aria-label="Технологии сайта">
+            <li>HTML5 (семантическая разметка)</li><li>CSS Grid</li><li>Flexbox</li>
+            <li>CSS-переменные</li><li>медиазапросы</li><li>CSS-анимации</li><li>небольшой JS только для мобильного меню</li>
+          </ul>
+        </section>
+
+        <section id="history" aria-labelledby="history-h">
+          <h2 id="history-h">История версий</h2>
+          <p>Приложение росло небольшими шагами — по одной возможности за раз:</p>
+          <ol class="timeline">
+            <li><h3>Первая версия</h3><p>Веб-интерфейс и распознавание через faster-whisper.</p></li>
+            <li><h3>Подсказка при выключенном сервере</h3><p>Окно с командой запуска, работа страницы, открытой как файл.</p></li>
+            <li><h3>Изменяемая ширина панелей</h3><p>Перетаскиваемый разделитель.</p></li>
+            <li><h3>Группы и закрепление</h3><p>Цветные группы, 📌, выбор нескольких файлов.</p></li>
+            <li><h3>Библиотека в папке</h3><p>Группы и расшифровки сохраняются в <code>.voice-transcriber/</code> рядом с аудио.</p></li>
+            <li><h3>Заметки и ссылки на цитаты</h3><p>Заготовка приложения для macOS, подробный README.</p></li>
+            <li><h3>Заметки по областям</h3><p>К голосовому, к группе (в её цвете) и ко всей папке.</p></li>
+            <li><h3>Установка в один шаг</h3><p>Ярлык на рабочем столе, иконка, удаление, README для пользователей.</p></li>
+          </ol>
+        </section>
+
+        <section id="site" aria-labelledby="site-h">
+          <h2 id="site-h">Как сделан этот сайт</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Решения и почему они такие</caption>
+              <thead>
+                <tr><th scope="col">Решение</th><th scope="col">Почему</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Палитра из иконки (синий → фиолетовый) и токены в <code>tokens.css</code></td><td>сайт и программа выглядят как один продукт; цвет меняется в одном месте</td></tr>
+                <tr><td>Системный шрифт</td><td>как в приложении, ничего не загружается, сайт открывается мгновенно</td></tr>
+                <tr><td>Тёмная тема через <code>prefers-color-scheme</code></td><td>повторяет поведение самого приложения</td></tr>
+                <tr><td>Mobile-first, медиазапросы на 760 / 800 / 900 / 1000&nbsp;px</td><td>сначала удобно на телефоне, на широком экране добавляются колонки</td></tr>
+                <tr><td>Grid с <code>auto-fit</code> для карточек</td><td>количество колонок подбирается само, без лишних медиазапросов</td></tr>
+                <tr><td>Липкое оглавление на длинных страницах</td><td>к нужному разделу можно перейти в один клик</td></tr>
+                <tr><td><code>details/summary</code> для FAQ</td><td>раскрывается без JavaScript и доступно с клавиатуры</td></tr>
+                <tr><td>Реальные скриншоты на демо-данных</td><td>показывают настоящую программу, без личных переписок</td></tr>
+                <tr><td>Анимации только на CSS и отключаются при <code>prefers-reduced-motion</code></td><td>оживляют страницу, но не мешают тем, кого укачивает</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="roadmap" aria-labelledby="roadmap-h">
+          <h2 id="roadmap-h">Планы</h2>
+          <ul>
+            <li>версии для Windows и Linux;</li>
+            <li>поиск по тексту всех расшифровок сразу;</li>
+            <li>экспорт заметок в Markdown;</li>
+            <li>разделение по говорящим в длинных записях.</li>
+          </ul>
+        </section>
+
+        <section id="credits" aria-labelledby="credits-h">
+          <h2 id="credits-h">Автор и использованные ресурсы</h2>
+          <p>Идея, приложение, сайт и тексты — Максим Киреев. Исходный код открыт на <a href="https://github.com/ma1x1moka/tg-voice-transcriber" rel="noopener">GitHub</a>.</p>
+          <ul>
+            <li>распознавание речи — модель <a href="https://github.com/openai/whisper" rel="noopener">Whisper</a> (OpenAI, лицензия MIT) через <a href="https://github.com/SYSTRAN/faster-whisper" rel="noopener">faster-whisper</a>;</li>
+            <li>обработка аудио — <a href="https://ffmpeg.org/" rel="noopener">ffmpeg</a>;</li>
+            <li>сервер — <a href="https://fastapi.tiangolo.com/" rel="noopener">FastAPI</a>;</li>
+            <li>при разработке использовался ИИ-ассистент Claude — для помощи с кодом и проверки вёрстки.</li>
+          </ul>
+        </section>
+
+        <nav class="pager" aria-label="Соседние страницы">
+          <a href="guide.html"><small>← Назад</small><strong>Инструкция</strong></a>
+          <a class="pager__next" href="index.html"><small>В начало →</small><strong>Главная</strong></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <h2>Голосовые в текст</h2>
+          <p>Локальная расшифровка голосовых из Telegram для Mac. Открытый исходный код.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <h2>Разделы</h2>
+          <ul>
+            <li><a href="features.html">Возможности</a></li>
+            <li><a href="install.html">Установка</a></li>
+            <li><a href="guide.html">Инструкция</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Помощь">
+          <h2>Помощь</h2>
+          <ul>
+            <li><a href="install.html#troubleshooting">Если не запускается</a></li>
+            <li><a href="guide.html#faq">Частые вопросы</a></li>
+            <li><a href="guide.html#data">Где хранятся данные</a></li>
+            <li><a href="install.html#uninstall">Удаление</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Исходный код</h2>
+          <ul>
+            <li><a href="https://github.com/ma1x1moka/tg-voice-transcriber" rel="noopener">GitHub</a></li>
+            <li><a href="about.html#tech">Технологии</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Максим Киреев · итоговый веб-проект</p>
+        <p><a href="#main">Наверх ↑</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

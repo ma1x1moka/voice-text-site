@@ -1,0 +1,129 @@
+/* =========================================================
+   base.css — сброс, типографика, ссылки, фокус, доступность.
+   ========================================================= */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* якорные ссылки не прячут заголовок под липкой шапкой */
+  scroll-padding-top: calc(var(--header-h) + var(--sp-4));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font: var(--fs-base)/1.6 var(--font-sans);
+  color: var(--c-text);
+  background: var(--c-bg);
+  text-rendering: optimizeLegibility;
+}
+
+main { flex: 1; }
+
+img,
+svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 {
+  margin: 0 0 var(--sp-4);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-2xl); letter-spacing: -0.025em; }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); }
+
+p, ul, ol, dl, table, figure, pre, blockquote { margin: 0 0 var(--sp-4); }
+ul, ol { padding-left: 1.4em; }
+li + li { margin-top: var(--sp-2); }
+
+a {
+  color: var(--c-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color var(--t-fast);
+}
+a:hover { color: var(--c-accent-hover); }
+
+strong { font-weight: 650; }
+
+code, kbd {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--c-surface-2);
+}
+kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--c-border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--c-surface);
+  text-align: center;
+}
+
+pre {
+  overflow-x: auto;
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--radius-sm);
+  background: var(--c-code-bg);
+  color: var(--c-code-text);
+  font: var(--fs-sm)/1.6 var(--font-mono);
+}
+pre code { padding: 0; background: none; font-size: inherit; }
+
+hr { border: 0; border-top: 1px solid var(--c-border); margin: var(--sp-6) 0; }
+
+/* Хорошо заметный фокус — только при навигации с клавиатуры */
+:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection { background: color-mix(in srgb, var(--c-accent) 25%, transparent); }
+
+/* Текст только для скринридеров */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* «Перейти к содержимому» — появляется при первом Tab */
+.skip-link {
+  position: absolute;
+  left: var(--sp-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font-weight: 600;
+}
+.skip-link:focus { top: var(--sp-3); color: var(--c-on-accent); }
+
+/* Пользователь просил меньше движения — выключаем анимации */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

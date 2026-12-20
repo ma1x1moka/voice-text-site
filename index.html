@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Голосовые в текст — расшифровка голосовых из Telegram на Mac</title>
+  <meta name="description" content="Бесплатное приложение для Mac: расшифровывает голосовые сообщения из Telegram прямо на компьютере, без интернета и подписок. Группы, заметки и ссылки на цитаты.">
+  <meta name="theme-color" content="#2f6fd6">
+  <link rel="icon" href="assets/img/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Голосовые в текст — на главную">
+        <img src="assets/img/icon.png" alt="" width="36" height="36">
+        <span>Голосовые в текст</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="nav-toggle__bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="features.html">Возможности</a></li>
+          <li><a href="install.html">Установка</a></li>
+          <li><a href="guide.html">Инструкция</a></li>
+          <li><a href="about.html">О проекте</a></li>
+          <li><a class="nav-cta" href="install.html">Скачать</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Главный экран -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow reveal">Бесплатно · для macOS · без интернета</span>
+          <h1 id="hero-title" class="reveal reveal--2">Голосовые из Telegram — <span class="accent">в обычный текст</span></h1>
+          <p class="hero__lead reveal reveal--2">Не нужно слушать пятиминутное голосовое в метро. Приложение расшифрует его за несколько секунд прямо на вашем Mac: аудио никуда не отправляется, ключи и подписки не нужны.</p>
+          <div class="btn-row reveal reveal--3">
+            <a class="btn btn--primary" href="install.html">Установить на Mac</a>
+            <a class="btn btn--ghost" href="features.html">Что умеет</a>
+          </div>
+          <p class="hero__note reveal reveal--3">macOS 12+, Apple Silicon или Intel · около 2&nbsp;ГБ места</p>
+        </div>
+
+        <!-- Иллюстрация: голосовое превращается в текст (только CSS-анимация) -->
+        <figure class="demo reveal reveal--3" aria-label="Пример: голосовое сообщение на 14 секунд превращается в текст">
+          <div class="demo__msg" aria-hidden="true">
+            <span class="demo__play">▶</span>
+            <span class="wave">
+              <i style="--i:0;--h:35%"></i><i style="--i:1;--h:60%"></i><i style="--i:2;--h:85%"></i><i style="--i:3;--h:50%"></i>
+              <i style="--i:4;--h:70%"></i><i style="--i:5;--h:95%"></i><i style="--i:6;--h:45%"></i><i style="--i:7;--h:65%"></i>
+              <i style="--i:8;--h:30%"></i><i style="--i:9;--h:80%"></i><i style="--i:10;--h:55%"></i><i style="--i:11;--h:90%"></i>
+              <i style="--i:12;--h:40%"></i><i style="--i:13;--h:70%"></i><i style="--i:14;--h:35%"></i><i style="--i:15;--h:60%"></i>
+              <i style="--i:16;--h:85%"></i><i style="--i:17;--h:45%"></i><i style="--i:18;--h:30%"></i><i style="--i:19;--h:55%"></i>
+            </span>
+            <span class="demo__time">0:14</span>
+          </div>
+          <span class="demo__arrow" aria-hidden="true">Whisper распознаёт на устройстве</span>
+          <blockquote class="demo__text">
+            <p><span class="typing">Короче, по итоговому проекту: делаем</span> сайт на HTML и CSS, минимум три страницы. Сдать нужно до двадцать седьмого.</p>
+            <div class="demo__tags">
+              <span class="tag tag--ok">готово</span>
+              <span class="tag">русский</span>
+              <span class="tag">группа «Преподаватель»</span>
+            </div>
+          </blockquote>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Проблема и решение -->
+    <section class="section section--alt" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Зачем это нужно</span>
+          <h2 id="why-title">Голосовые удобно записывать, но неудобно слушать</h2>
+          <p>Особенно когда их много: от преподавателя, от команды по проекту, от заказчика. Нужную фразу потом не найти.</p>
+        </div>
+        <div class="compare">
+          <article class="compare__col">
+            <h3>😩 Как обычно</h3>
+            <ul>
+              <li>Слушаешь голосовое целиком, чтобы найти одну дату</li>
+              <li>Нельзя прочитать на паре или в шумном месте</li>
+              <li>Важное теряется среди десятков сообщений</li>
+              <li>Онлайн-сервисы просят оплату и загружают ваш голос на свои серверы</li>
+            </ul>
+          </article>
+          <article class="compare__col compare__col--good">
+            <h3>😌 С «Голосовыми в текст»</h3>
+            <ul class="checklist">
+              <li>Текст за ~5 секунд, его можно пробежать глазами</li>
+              <li>Поиск, копирование и выгрузка в <code>.txt</code></li>
+              <li>Группы, закрепление и заметки со ссылками на цитаты</li>
+              <li>Всё работает офлайн, аудио не покидает компьютер</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Три шага -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="eyebrow">Как это работает</span>
+          <h2 id="how-title">Три шага от голосового до текста</h2>
+        </div>
+        <ol class="steps steps--row">
+          <li>
+            <h3>Сохраните голосовые</h3>
+            <p>В Telegram Desktop: правый клик по голосовому → «Сохранить как…». Обычно они попадают в «Загрузки».</p>
+          </li>
+          <li>
+            <h3>Откройте папку</h3>
+            <p>Нажмите «Выбрать папку…» в приложении. Появится список всех аудио, новые — сверху.</p>
+          </li>
+          <li>
+            <h3>Кликните по файлу</h3>
+            <p>Голосовое расшифруется, и текст появится справа. Его можно править, копировать и сохранять.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Ключевые возможности -->
+    <section class="section section--alt" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Возможности</span>
+          <h2 id="features-title">Не просто расшифровка, а порядок в голосовых</h2>
+          <p>Короткий обзор. Подробно, со скриншотами — на странице <a href="features.html">«Возможности»</a>.</p>
+        </div>
+        <ul class="card-grid">
+          <li><article class="card">
+            <div class="card__icon" aria-hidden="true">🔒</div>
+            <h3><a class="card__link" href="features.html#privacy">Работает офлайн</a></h3>
+            <p>Модель Whisper запускается на вашем Mac. Никаких серверов, ключей и оплаты.</p>
+          </article></li>
+          <li><article class="card">
+            <div class="card__icon" aria-hidden="true">⚡</div>
+            <h3><a class="card__link" href="features.html#transcribe">Один раз — навсегда</a></h3>
+            <p>Готовый текст сохраняется. Повторно файл распознаётся, только если изменился.</p>
+          </article></li>
+          <li><article class="card">
+            <div class="card__icon" aria-hidden="true">🗂️</div>
+            <h3><a class="card__link" href="features.html#groups">Группы и закрепление</a></h3>
+            <p>Цветные группы, 📌 для важного и перенос нескольких файлов разом.</p>
+          </article></li>
+          <li><article class="card">
+            <div class="card__icon" aria-hidden="true">📝</div>
+            <h3><a class="card__link" href="features.html#notes">Заметки трёх видов</a></h3>
+            <p>К голосовому, к группе и ко всей папке — у каждой области свои.</p>
+          </article></li>
+          <li><article class="card">
+            <div class="card__icon" aria-hidden="true">🔗</div>
+            <h3><a class="card__link" href="features.html#quotes">Ссылки на цитаты</a></h3>
+            <p>Привяжите фразу из заметки к месту в расшифровке. Клик — и цитата подсвечена.</p>
+          </article></li>
+          <li><article class="card">
+            <div class="card__icon" aria-hidden="true">🌗</div>
+            <h3><a class="card__link" href="features.html#interface">Тёмная тема</a></h3>
+            <p>Подстраивается под систему. Ширину панелей можно менять перетаскиванием.</p>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Скриншот -->
+    <section class="section" aria-labelledby="look-title">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="eyebrow">Интерфейс</span>
+          <h2 id="look-title">Так выглядит программа</h2>
+          <p>Слева — голосовые по группам, справа — расшифровка выбранного файла.</p>
+        </div>
+        <figure class="shot">
+          <div class="shot__frame">
+            <div class="shot__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/img/screens/main-light.jpg" width="1600" height="1000" loading="lazy"
+                 alt="Окно приложения: слева список голосовых, разложенных по группам «Преподаватель» и «Идеи по сайту», справа текст расшифровки выбранного голосового с кнопками «Копировать» и «.txt».">
+          </div>
+          <figcaption>Реальный скриншот приложения на демонстрационной папке</figcaption>
+        </figure>
+
+        <dl class="stats stats--after-shot">
+          <div><dt>на короткое голосовое (Apple Silicon)</dt><dd>~5 с</dd></div>
+          <div><dt>языка вручную + автоопределение</dt><dd>3</dd></div>
+          <div><dt>аудиоформатов: ogg, opus, mp3, m4a…</dt><dd>7</dd></div>
+          <div><dt>отправляется в интернет</dt><dd>0 байт</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Призыв -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta">
+          <h2 id="cta-title">Попробуйте на своих голосовых</h2>
+          <p>Установка — одна команда в Терминале и 3–10 минут ожидания. Потом на рабочем столе появится ярлык.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="install.html">Инструкция по установке</a>
+            <a class="btn btn--ghost" href="guide.html#faq">Частые вопросы</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <h2>Голосовые в текст</h2>
+          <p>Локальная расшифровка голосовых из Telegram для Mac. Открытый исходный код.</p>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <h2>Разделы</h2>
+          <ul>
+            <li><a href="features.html">Возможности</a></li>
+            <li><a href="install.html">Установка</a></li>
+            <li><a href="guide.html">Инструкция</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Помощь">
+          <h2>Помощь</h2>
+          <ul>
+            <li><a href="install.html#troubleshooting">Если не запускается</a></li>
+            <li><a href="guide.html#faq">Частые вопросы</a></li>
+            <li><a href="guide.html#data">Где хранятся данные</a></li>
+            <li><a href="install.html#uninstall">Удаление</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Исходный код</h2>
+          <ul>
+            <li><a href="https://github.com/ma1x1moka/tg-voice-transcriber" rel="noopener">GitHub</a></li>
+            <li><a href="about.html#tech">Технологии</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Максим Киреев · итоговый веб-проект</p>
+        <p><a href="#main">Наверх ↑</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
